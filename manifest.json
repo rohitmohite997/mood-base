@@ -1,0 +1,16 @@
+{
+  "name": "Mood AI Studio",
+  "short_name": "Mood AI",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f4f4",
+  "theme_color": "#6e56ff",
+  "description": "An interactive mood picker with AI-style responses, sound, and animated background.",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

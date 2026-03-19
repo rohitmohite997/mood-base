@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mood AI Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="for.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="description" content="Mood AI Studio: click a mood for a smart response, sound, and animated background." />
+  <meta name="theme-color" content="#6e56ff" />
+</head>
+
+<body>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <h1>Mood AI Studio</h1>
+    <p class="subtitle">Tap a mood, hear a sound, and read a smart AI-style response.</p>
+    <button id="darkMode" class="toggle-btn" type="button" aria-pressed="false">🌙 Dark Mode</button>
+  </header>
+
+  <div id="status" class="status" aria-live="polite">Loading…</div>
+
+  <main class="main" id="app">
+    <section class="mood-picker" aria-label="Choose your mood">
+      <div class="buttons" role="group" aria-label="Mood options">
+        <button type="button" data-mood="happy">😄 Happy</button>
+        <button type="button" data-mood="sad">😢 Sad</button>
+        <button type="button" data-mood="angry">😡 Angry</button>
+        <button type="button" data-mood="tired">😴 Tired</button>
+        <button type="button" data-mood="reset">🔄 Reset</button>
+      </div>
+
+      <div class="custom-mood">
+        <input id="moodInput" aria-label="Custom mood" placeholder="Try something like 'curious' or 'motivated'…" autocomplete="off" />
+        <button id="analyzeBtn" type="button">🤖 Analyze</button>
+        <button id="ttsToggle" class="toggle-btn" type="button" aria-pressed="false">🔊 Narration</button>
+      </div>
+
+      <section class="mood-presets" aria-label="Mood presets">
+        <h2>Preset moods</h2>
+        <div class="preset-grid">
+          <button type="button" data-mood="focus">🎯 Focus</button>
+          <button type="button" data-mood="creative">🎨 Creative</button>
+          <button type="button" data-mood="relaxed">🌿 Relaxed</button>
+          <button type="button" data-mood="busy">⚡ Busy</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="mood-result" aria-live="polite" aria-atomic="true">
+      <div id="result" class="card"></div>
+
+      <div id="hint" class="hint">Select a mood above to get started.</div>
+
+      <div id="history" class="history" hidden>
+        <h2>Recent moods</h2>
+        <ul></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Drop mood images into <code>background/</code> and sound files into <code>sounds/</code> for an even richer experience.</small>
+  </footer>
+
+  <script src="for.js"></script>
+</body>
+</html>
